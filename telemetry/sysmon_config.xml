@@ -1,0 +1,12 @@
+<Sysmon schemaversion="4.50">
+<Sysmon>
+  <EventFiltering>
+    <FileCreate onmatch="include">
+      <TargetFilename condition="contains">\Users\</TargetFilename>
+    </FileCreate>
+    <FileCreateTime onmatch="include" />
+    <ProcessCreate onmatch="include" />
+    <RegistryEvent onmatch="include" />
+  </EventFiltering>
+</Sysmon>
+</Sysmon>

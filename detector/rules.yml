@@ -1,0 +1,39 @@
+# detector/rules.yml
+
+config:
+  WATCH_PATHS:
+    - "C:\\Users\\Public"
+    - "C:\\Users\\%USERNAME%\\Documents"
+  MASS_WRITE_THRESHOLD: 50
+  MASS_WRITE_WINDOW_SEC: 10
+  HASH_SAMPLE_LIMIT: 1000
+  SUSPICIOUS_EXTENSIONS:
+    - ".locked"
+    - ".crypt"
+    - ".enc"
+    - ".crypted"
+    - ".aes"
+    - ".HAes"
+  RANSOM_NOTE_PATTERNS:
+    - "README"
+    - "HOW_TO_DECRYPT"
+    - "RECOVER_FILES"
+  ENTROPY_THRESHOLD: 7.5
+
+# (Optional) More structured rule blocks for future expansion
+mass_write:
+  enabled: true
+  threshold: 50
+  window_seconds: 10
+
+process_patterns:
+  enabled: true
+  suspicious_process_names:
+    - "vssadmin.exe"
+    - "wmic.exe"
+    - "cipher.exe"
+  suspicious_command_substrings:
+    - "vssadmin delete shadows"
+    - "wmic shadowcopy delete"
+    - "cipher /w"
+    - "powershell -enc"
